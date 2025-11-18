@@ -1,8 +1,11 @@
 package com.miAppJava.models;
 
+
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -12,6 +15,9 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
+
+
+
 
 @Entity
 @Table(name = "Clientes")
@@ -40,8 +46,8 @@ public class Cliente {
 	private int edad;
 	
 	@ManyToMany(mappedBy = "clientes", fetch = FetchType.EAGER)
+	@JsonIgnore
 	private List<ObraSocial> obrasSociales = new ArrayList<>();
-	
 	
 	
 	public Cliente() {
@@ -50,18 +56,10 @@ public class Cliente {
 	}
 
 
-	
-	
-
-
-
-
-	
-	
-
 
 	public Cliente(String nombre, String apellido, int dni, String legajo, int edad) {
 		super();
+	
 		this.nombre = nombre;
 		this.apellido = apellido;
 		this.dni = dni;
@@ -69,22 +67,11 @@ public class Cliente {
 		this.edad = edad;
 	}
 
-
-
-
-
-
-
-
-
-
-
+	
 
 	public Long getId() {
 		return id;
 	}
-
-
 
 
 
@@ -94,13 +81,9 @@ public class Cliente {
 
 
 
-
-
 	public String getNombre() {
 		return nombre;
 	}
-
-
 
 
 
@@ -110,13 +93,9 @@ public class Cliente {
 
 
 
-
-
 	public String getApellido() {
 		return apellido;
 	}
-
-
 
 
 
@@ -126,13 +105,9 @@ public class Cliente {
 
 
 
-
-
 	public int getDni() {
 		return dni;
 	}
-
-
 
 
 
@@ -142,13 +117,9 @@ public class Cliente {
 
 
 
-
-
 	public String getLegajo() {
 		return legajo;
 	}
-
-
 
 
 
@@ -158,13 +129,9 @@ public class Cliente {
 
 
 
-
-
 	public int getEdad() {
 		return edad;
 	}
-
-
 
 
 
@@ -174,13 +141,9 @@ public class Cliente {
 
 
 
-
-
 	public List<ObraSocial> getObrasSociales() {
 		return obrasSociales;
 	}
-
-
 
 
 
@@ -190,13 +153,9 @@ public class Cliente {
 
 
 
-
-
 	public LocalDateTime getCreatedAt() {
 		return createdAt;
 	}
-
-
 
 
 
@@ -206,8 +165,7 @@ public class Cliente {
 
 
 
-
-
+	
 
 
 	@Override
@@ -215,10 +173,6 @@ public class Cliente {
 		return "Cliente [id=" + id + ", nombre=" + nombre + ", apellido=" + apellido + ", dni=" + dni + ", legajo="
 				+ legajo + ", edad=" + edad  + ", createdAt=" + createdAt + "]";
 	}
-
-
-
-
 
 
 
